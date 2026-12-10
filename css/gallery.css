@@ -1,0 +1,144 @@
+/* Gallery story: isolated from the home page. Each panel is viewport-fixed
+   within the scene. Its visual state is entirely a function of scroll position. */
+.gallery-page { background: #000; }
+.gallery-opening { position: relative; min-height: 300vh; min-height: 300svh; }
+.gallery-opening-scene {
+  position: fixed; inset: 0; z-index: 0; overflow: hidden;
+  background: #000; pointer-events: none;
+}
+.gallery-panel {
+  position: absolute; inset: 0; overflow: hidden; background: #000;
+  --panel-blur: 0px; --panel-brightness: 1;
+  --copy-blur: 0px; --copy-opacity: 0;
+  --reveal-solid: -12%; --reveal-edge: 0%;
+  --copy-height: 100%; --blend-start: 0px; --blend-end: 100%;
+}
+.gallery-panel--opening { z-index: 0; transform-origin: 50% 50%; }
+/* Every subsequent artwork arrives immediately below the fixed menu.
+   After arrival, the art settles to a centred fitted frame before the clear hold. */
+.gallery-panel:not(.gallery-panel--opening) {
+  top: var(--navigation-height); transform: translateY(100%);
+  visibility: hidden; transform-origin: 50% 50%;
+}
+.gallery-panel--nagasaki { z-index: 1; }
+.gallery-panel--chinese-ship { z-index: 2; }
+.gallery-panel--korean-envoys { z-index: 3; }
+.gallery-panel--ryukyuan-procession { z-index: 4; }
+.gallery-panel-art { position: absolute; inset: 0 0 auto; overflow: hidden; }
+.gallery-panel:not(.gallery-panel--opening) .gallery-panel-art {
+  top: var(--art-top, 0px);
+  transform: scale(var(--art-scale, 1)); transform-origin: center top;
+  z-index: 1;
+}
+.gallery-opening-art.is-entering { animation: gallery-art-entrance 500ms ease-out both; }
+@keyframes gallery-art-entrance { from { opacity: 0; } to { opacity: 1; } }
+.gallery-panel-image {
+  display: block; width: 100%; height: auto;
+  filter: blur(var(--panel-blur)) brightness(var(--panel-brightness));
+}
+/* When an original full-width image is too short to accommodate its copy,
+   reveal an image-derived background extension, without changing the framing. */
+.gallery-panel-extension {
+  display: none; position: absolute; inset: 0 0 auto; height: var(--copy-height);
+  background: var(--extension-image) center / cover no-repeat;
+  filter: blur(var(--panel-blur)) brightness(var(--panel-brightness));
+  opacity: var(--copy-opacity);
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--blend-start), #000 var(--blend-end));
+  mask-image: linear-gradient(to bottom, transparent var(--blend-start), #000 var(--blend-end));
+}
+.gallery-panel--opening { --extension-image: url("../assets/eve-of-change-hero.webp"); }
+.gallery-panel--nagasaki { --extension-image: url("../assets/nagasaki-bay.webp"); }
+.gallery-panel--chinese-ship { --extension-image: url("../assets/chinese-ship.webp"); }
+.gallery-panel--korean-envoys { --extension-image: url("../assets/korean-envoys.webp"); }
+.gallery-panel--ryukyuan-procession { --extension-image: url("../assets/ryukyuan-procession.webp"); }
+.gallery-panel.needs-extension .gallery-panel-extension { display: block; }
+.gallery-panel--nagasaki .gallery-panel-extension { background-position: left center; }
+/* Extend the blurred backdrop behind the centred art on narrow screens. */
+.gallery-panel:not(.gallery-panel--opening) .gallery-panel-extension {
+  z-index: 0; -webkit-mask-image: none; mask-image: none;
+}
+.gallery-panel-copy {
+  position: absolute; inset: 0 0 auto; height: var(--copy-height);
+  display: grid; place-items: center;
+  padding: calc(var(--navigation-height) + 12px) 0;
+  color: #EBE8E1;
+}
+.gallery-reveal-text {
+  width: 84%; max-width: 1180px;
+  font-family: Baskerville, "Noto Serif Display", "Times New Roman", Times, serif;
+  font-size: var(--fitted-font-size, clamp(16px, 2.05vw, 32px));
+  font-weight: 300; line-height: 1.38; text-align: center;
+  text-wrap: pretty;
+}
+.gallery-reveal-text p { margin: 0; }
+.gallery-panel:not(.gallery-panel--opening) .gallery-panel-extension,
+.gallery-panel:not(.gallery-panel--opening) .gallery-panel-copy {
+  left: var(--art-inset, 0px); right: auto; width: var(--art-width, 100%);
+}
+.gallery-panel--nagasaki { --copy-region-start: 0; --copy-region-width: .778; }
+.gallery-panel--korean-envoys { --copy-region-start: .26; --copy-region-width: .74; }
+.gallery-panel--ryukyuan-procession { --copy-region-start: .235; --copy-region-width: .765; }
+.gallery-panel:not(.gallery-panel--opening) .gallery-panel-copy {
+  top: var(--copy-top, 0px); z-index: 2;
+  left: calc(var(--art-inset, 0px) + var(--art-width, 100%) * var(--copy-region-start, 0));
+  width: calc(var(--art-width, 100%) * var(--copy-region-width, 1));
+}
+.gallery-panel--nagasaki .gallery-reveal-text,
+.gallery-panel--korean-envoys .gallery-reveal-text,
+.gallery-panel--ryukyuan-procession .gallery-reveal-text { width: 86%; max-width: 1000px; }
+.gallery-art-credit { font-size: 0.77em; }
+.gallery-art-description { margin-top: 1em !important; }
+.gallery-reveal-text h2 { margin: 0 0 .16em; font-size: 1.14em; font-weight: 600; line-height: 1.22; }
+/* A soft, top-to-bottom alpha reveal. The text never translates. The mask
+   moves through the complete, already-laid-out text, including the title. */
+.gallery-opening.has-scroll-effect .gallery-reveal-text {
+  opacity: var(--copy-opacity); filter: blur(var(--copy-blur));
+  -webkit-mask-image: linear-gradient(to bottom, #000 var(--reveal-solid), transparent var(--reveal-edge));
+  mask-image: linear-gradient(to bottom, #000 var(--reveal-solid), transparent var(--reveal-edge));
+}
+.gallery-panel.is-readable .gallery-reveal-text { pointer-events: auto; }
+.gallery-panel.is-overflowing .gallery-panel-copy { overflow-y: auto; align-items: start; pointer-events: auto; }
+.gallery-story > :not(.gallery-opening) { position: relative; z-index: 2; background: #000; }
+@media (max-width: 720px) {
+  .gallery-panel-copy { padding: calc(var(--navigation-height) + 10px) 0 10px; }
+  .gallery-reveal-text { width: 90%; font-size: var(--fitted-font-size, clamp(15px, 2.8vw, 20px)); line-height: 1.4; }
+  .gallery-panel--nagasaki .gallery-reveal-text, .gallery-panel--korean-envoys .gallery-reveal-text, .gallery-panel--ryukyuan-procession .gallery-reveal-text { width: 90%; }
+}
+@media (max-height: 500px) and (min-width: 721px) {
+  .gallery-panel-copy { padding: calc(var(--navigation-height) + 8px) 0 8px; }
+  .gallery-reveal-text { font-size: var(--fitted-font-size, clamp(15px, 1.75vw, 22px)); line-height: 1.3; }
+}
+/* The menu is already outside these panels, so their copy needs only
+   symmetric internal breathing room. Opening copy retains its original style. */
+.gallery-panel:not(.gallery-panel--opening) .gallery-panel-copy { padding: 16px 0; }
+@media (max-width: 720px) {
+  .gallery-panel:not(.gallery-panel--opening) .gallery-panel-copy { padding: 10px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-opening-art.is-entering { animation: none; }
+}
+
+/* Round 20: keep overlay copy inside the artwork, away from side titles. */
+.gallery-panel--myriad-nations { --extension-image: url("../assets/myriad-nations.webp"); --copy-region-start: 0.11; --copy-region-width: 0.78; }
+.gallery-panel--terrestrial-map { --extension-image: url("../assets/terrestrial-map.webp"); --copy-region-start: 0.06; --copy-region-width: 0.88; }
+.gallery-panel--arrival-of-europeans { --extension-image: url("../assets/arrival-of-europeans.webp"); --copy-region-start: 0; --copy-region-width: 1; }
+.gallery-panel--maritime-defense { --extension-image: url("../assets/maritime-defense.webp"); --copy-region-start: 0; --copy-region-width: 1; }
+
+/* Round 22: closing narrative. Images retain their original proportions and
+   fill the width when they fit; only a height-constrained viewport reduces
+   the width. Every image stays centered throughout its own hold and fade. */
+.gallery-coda-panel {
+  position: absolute; inset: 0; padding-top: var(--navigation-height);
+  display: grid; place-items: center; background: #000;
+  visibility: hidden; pointer-events: none; overflow: hidden;
+}
+.gallery-coda-art { display: block; width: var(--coda-width, 100%); max-width: 100%; }
+.gallery-coda-image { display: block; width: 100%; height: auto; }
+.gallery-coda-link { pointer-events: none; }
+.gallery-coda-panel.is-actionable .gallery-coda-link { pointer-events: auto; cursor: pointer; }
+.gallery-coda-link:focus-visible { outline: 2px solid #EBE8E1; outline-offset: -3px; }
+
+/* Round 23: lift the complete maritime-defense caption, keeping its layout and reveal mask. */
+.gallery-panel--maritime-defense .gallery-reveal-text {
+  transform: translateY(calc(-1 * var(--defense-copy-lift, 0px)));
+}

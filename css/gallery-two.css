@@ -1,0 +1,62 @@
+/* Gallery 2: scene-specific artwork and copy regions only.
+   The shared Gallery 1 scroll engine and geometry remain unchanged. */
+.gallery-two .gallery-panel--opening {
+  --extension-image: url("../assets/end-of-an-era-hero.webp");
+}
+.gallery-two .gallery-panel--fillmore-letter {
+  --extension-image: url("../assets/fillmore-letter.webp");
+  --copy-region-start: .138; --copy-region-width: .737;
+}
+.gallery-two .gallery-panel--kanagawa {
+  --extension-image: url("../assets/convention-of-kanagawa.webp");
+  --copy-region-start: .11; --copy-region-width: .78;
+}
+.gallery-two .gallery-panel--yokohama {
+  --extension-image: url("../assets/landing-at-yokohama.webp");
+  --copy-region-start: 0; --copy-region-width: .897;
+}
+/* Round 28: keep copy within the artwork, away from the vertical titles. */
+.gallery-two .gallery-panel--american-presents {
+  --extension-image: url("../assets/american-presents.webp");
+  --copy-region-start: 0; --copy-region-width: 0.83;
+}
+.gallery-two .gallery-panel--japanese-gifts {
+  --extension-image: url("../assets/japanese-gifts.webp");
+  --copy-region-start: 0.225; --copy-region-width: 0.775;
+}
+.gallery-two .gallery-panel--sumo-wrestling {
+  --extension-image: url("../assets/sumo-wrestling.webp");
+  --copy-region-start: .12; --copy-region-width: .76;
+}
+/* Give dense source titles enough room inside the central document. */
+.gallery-two .gallery-panel:not(.gallery-panel--opening) .gallery-reveal-text {
+  width: 90%; max-width: 1080px;
+}
+@media (max-width: 720px) {
+  .gallery-two .gallery-panel:not(.gallery-panel--opening).needs-extension {
+    --copy-region-start: 0; --copy-region-width: 1;
+  }
+}
+
+/* On narrow screens, crossfade to the extended image background during
+   reading so the two copies of the image do not form a hard seam. */
+@media (max-width: 720px) {
+  .gallery-two .gallery-panel:not(.gallery-panel--opening).needs-extension .gallery-panel-art {
+    opacity: calc(1 - var(--copy-opacity));
+  }
+}
+
+/* Natural-flow epilogue: fit complete artwork in available viewport, no animated scaling or blur.
+   The black section covers the preceding viewport-fixed story. */
+.gallery-two-epilogue { display: grid; gap: clamp(16px, 2vw, 36px); background: #000; }
+.epilogue-image {
+  display: block;
+  width: min(100%, calc((100vh - var(--navigation-height)) * 1.7746967071));
+  width: min(100%, calc((100svh - var(--navigation-height)) * 1.7746967071));
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - var(--navigation-height));
+  max-height: calc(100svh - var(--navigation-height));
+  margin-inline: auto;
+  opacity: var(--epilogue-light, 1);
+}

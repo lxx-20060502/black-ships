@@ -1,0 +1,241 @@
+:root {
+  color-scheme: dark;
+  --page-background: #000;
+  --navigation-height: 60px;
+  --navigation-inset: clamp(22px, 3.4vw, 52px);
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--page-background);
+}
+
+body { font-family: var(--font-sans); }
+
+/* This layer is attached to the viewport, not the document scroll position. */
+.hero-backdrop {
+  position: fixed;
+  inset: 0;
+  /* Continue the same artwork behind the translucent header without
+     changing the accepted image framing below it. */
+  background: #000 url("../assets/black-ships-hero-final.webp") center / cover no-repeat;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  filter: blur(var(--hero-blur, 0px)) brightness(var(--hero-brightness, 1));
+}
+
+.hero-image {
+  position: absolute;
+  top: var(--navigation-height);
+  left: 0;
+  display: block;
+  width: 100%;
+  height: calc(100% - var(--navigation-height));
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* The document scrolls in front of the stationary image. */
+main {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-space {
+  display: block;
+  height: 100vh;
+  height: 100svh;
+  cursor: pointer;
+}
+.hero-space:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+
+/* Same 500ms ease-out entrance as the first gallery; no filter transition. */
+.hero-backdrop.is-entering { animation: home-art-entrance 500ms ease-out both; }
+@keyframes home-art-entrance { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-backdrop.is-entering { animation: none; }
+}
+
+.home-content {
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--page-background);
+}
+
+/* Fixed navigation with a 70% black tint over live backdrop blur. */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  height: var(--navigation-height);
+  background: rgba(0, 0, 0, 0.7);
+  -webkit-backdrop-filter: blur(22px) saturate(115%);
+  backdrop-filter: blur(22px) saturate(115%);
+}
+
+.site-nav {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3.5vw, 54px);
+  padding-inline: var(--navigation-inset);
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #fff;
+  text-decoration: none;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 19.5px;
+  font-weight: 400;
+  white-space: nowrap;
+  letter-spacing: 0.085em;
+  line-height: 1;
+}
+
+.nav-link[aria-current] { text-decoration: underline; text-underline-offset: 5px; }
+.nav-link:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+
+/* Full-width artwork followed by a centered, readable editorial paragraph. */
+.chapter-intro {
+  position: relative;
+  width: 100%;
+  background: #000;
+}
+
+.chapter-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Crop only the first artwork's top black margin: 123 of 2048 source pixels.
+   The remaining image retains its original scale, width, and pixels. */
+.chapter-image-crop { overflow: hidden; }
+.chapter-image-crop > .chapter-image { margin-top: -6.005859375%; }
+
+.chapter-description {
+  width: 90%;
+  margin: 0 auto;
+  color: #EBE8E1;
+  font-family: "Baskerville", "Noto Serif Display", "Times New Roman", Times, serif;
+  font-size: clamp(17px, 1.85vw, 38px);
+  font-weight: 300;
+  line-height: 1.25;
+  text-align: center;
+}
+
+/* Add half a line of space only above the third chapter description. */
+.chapter-intro--third > .chapter-description {
+  padding-top: 0.625em;
+  padding-top: 0.5lh;
+}
+
+.chapter-link {
+  color: inherit;
+  font-style: italic;
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.4px;
+  text-underline-offset: 3px;
+}
+
+.chapter-link:hover { opacity: 0.78; }
+.chapter-link:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+/* Retain the previous proportional spacing after the new editorial copy. */
+.chapter-intro--second, .chapter-intro--third {
+  margin-top: 4.1943359375%;
+}
+
+.home-content { padding-bottom: clamp(32px, 4vw, 64px); }
+
+@media (max-width: 720px) {
+  .chapter-description { width: calc(100% - 36px); line-height: 1.5; }
+  .chapter-intro--second, .chapter-intro--third { margin-top: max(24px, 4.1943359375%); }
+}
+
+/* Keep the four navigation items within narrow viewports. */
+@media (max-width: 420px) {
+  .site-nav { gap: clamp(6px, 2vw, 12px); padding-inline: 8px; }
+  .nav-link { font-size: 18px; letter-spacing: 0; }
+}
+
+/* At the smallest widths, preserve all four visible navigation labels. */
+@media (max-width: 350px) {
+  .site-nav { gap: 5px; padding-inline: 5px; }
+  .nav-link { font-size: 16.5px; }
+}
+
+/* Gallery-to-home wipe: local, preloaded DOM preview, independent of file origins. */
+.gallery-return-wipe {
+  position: fixed; inset: 0; z-index: 1000;
+  overflow: hidden; background: #000;
+  visibility: hidden; pointer-events: none;
+  -webkit-clip-path: inset(0 100% 0 0);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 680ms cubic-bezier(.45, 0, .2, 1);
+}
+.gallery-return-wipe.is-active { visibility: visible; }
+.gallery-return-wipe.is-revealing {
+  -webkit-clip-path: inset(0 0 0 0);
+  clip-path: inset(0 0 0 0);
+}
+.gallery-return-wipe .gallery-return-scroll {
+  position: absolute; inset: 0; overflow: hidden;
+  scroll-behavior: auto;
+}
+.gallery-return-wipe .site-header { position: absolute; }
+
+/* About Us: a sticky, scroll-driven, four-panel assembly. All four images
+   share the same natural height. Their widths remain proportional. */
+.home-about {
+  background: #000;
+  --about-stage-height: calc(100vh - var(--navigation-height));
+  --about-stage-height: calc(100svh - var(--navigation-height));
+  height: calc(var(--about-stage-height) + 250vh);
+  height: calc(var(--about-stage-height) + 250svh);
+  scroll-margin-top: var(--navigation-height);
+}
+.about-stage {
+  position: sticky;
+  top: var(--navigation-height);
+  height: var(--about-stage-height);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #000;
+}
+.about-panels {
+  display: flex;
+  align-items: center;
+  width: min(100%, calc((var(--about-stage-height) - 2px) * 1.775154004107));
+  aspect-ratio: 3458 / 1948;
+  gap: 0;
+}
+.about-panel {
+  display: block;
+  flex: 0 0 auto;
+  height: 100%;
+  min-width: 0;
+  object-fit: contain;
+  transform: translateY(100vh);
+  will-change: transform;
+}
+.about-panel:nth-child(1) { width: 18.623481781377%; }
+.about-panel:nth-child(2) { width: 26.200115673800%; }
+.about-panel:nth-child(3) { width: 26.084441873916%; }
+.about-panel:nth-child(4) { width: 29.091960670908%; }
+@media (prefers-reduced-motion: reduce) {
+  .home-about { height: var(--about-stage-height); }
+  .about-panel { transform: none; will-change: auto; }
+}

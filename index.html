@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Black Ships</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <div class="hero-backdrop">
+    <img class="hero-image" src="assets/black-ships-hero-final.webp" alt="Perry Expedition — Shaping Civilization in Unequal Power. Japanese triptych depicting ships offshore and figures gathered along the coast." width="2048" height="1102" fetchpriority="high">
+  </div>
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-link" href="#home" aria-current="location">HOME</a>
+      <a class="nav-link" href="#gallery">GALLERY</a>
+      <a class="nav-link" href="#about-us">ABOUT US</a>
+      <a class="nav-link" href="sources.html">SOURCES</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <a class="hero-space" href="#gallery" aria-label="Explore the galleries"></a>
+    <section class="home-content" id="gallery">
+      <section class="chapter-intro" aria-label="Eve of Change — Under the Rule of Sakoku">
+        <div class="chapter-image-crop">
+          <img class="chapter-image" src="assets/eve-of-change.webp" alt="Eve of Change — Under the Rule of Sakoku, with three Japanese prints framed by wave patterns" width="2048" height="898" loading="lazy">
+        </div>
+        <p class="chapter-description">Long before the Black Ships appeared on Japan’s shores, the Tokugawa shogunate had established a distinctive political and social order under the policy of national seclusion. Despite restrictions on foreign contact, knowledge of foreign lands continued to circulate. Through historical documents and visual records, this gallery examines the foundations of a society approaching a turning point in its history. <a class="chapter-link" href="eve-of-change.html">Click here to visit.</a></p>
+      </section>
+      <section id="gallery-two" class="chapter-intro chapter-intro--second" aria-label="End of an Era — Diplomacy Under Unequal Power">
+        <img class="chapter-image" src="assets/end-of-an-era.webp" alt="End of an Era — Diplomacy Under Unequal Power, with three historical illustrations framed by wave patterns" width="2048" height="859" loading="lazy">
+        <p class="chapter-description">In the summer of 1853, the arrival of Commodore Perry’s fleet confronted the Tokugawa shogunate with a profound diplomatic challenge. Against a backdrop of unequal power, Japan and the United States sought to assert their interests and represent their respective civilizations. Through diplomatic documents, historical images and cultural exchanges, this gallery traces the complex encounter that shaped the opening of Japan. <a class="chapter-link" href="end-of-an-era.html">Click here to visit.</a></p>
+      </section>
+      <section id="gallery-three" class="chapter-intro chapter-intro--third" aria-label="Visions of Two Civilizations — Depicting a Historical Encounter Between Japan and America">
+        <img class="chapter-image" src="assets/visions-of-two-civilizations.webp" alt="Visions of Two Civilizations — Depicting a Historical Encounter Between Japan and America, with four historical portrait details framed by wave patterns" width="2048" height="772" loading="lazy">
+        <p class="chapter-description">The encounter between Japan and the United States left behind a remarkable visual record. Through their own artistic traditions and cultural experiences, Japanese and American artists depicted the same historical events in distinct ways. By bringing these works into dialogue, this gallery explores how artistic expression shaped the perception of unfamiliar cultures and how images preserve the perspectives of those who witnessed history. <a class="chapter-link" href="visions-of-two-civilizations.html">Click here to visit.</a></p>
+      </section>
+    </section>
+    <section class="home-about" id="about-us" aria-label="About our group and our project information">
+      <div class="about-stage">
+        <div class="about-panels">
+          <img class="about-panel" src="assets/about-panel-1.webp" width="644" height="1948" alt="About our group and project information" loading="eager">
+          <img class="about-panel" src="assets/about-panel-2.webp" width="906" height="1948" alt="Exhibition purpose and audience" loading="eager">
+          <img class="about-panel" src="assets/about-panel-3.webp" width="902" height="1948" alt="Historical artwork of a ship among waves" loading="eager">
+          <img class="about-panel" src="assets/about-panel-4.webp" width="1006" height="1948" alt="Project group and acknowledgements" loading="eager">
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    // Scroll position determines the visual effect, including automatic entry.
+    const hero = document.querySelector('.hero-backdrop');
+    const gallery = document.getElementById('gallery');
+    const about = document.getElementById('about-us');
+    const aboutLink = document.querySelector('.nav-link[href="#about-us"]');
+    const header = document.querySelector('.site-header');
+    const heroLink = document.querySelector('.hero-space');
+    const homeLink = document.querySelector('.nav-link[href="#home"]');
+    const galleryLink = document.querySelector('.nav-link[href="#gallery"]');
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let heroFrame = 0;
+    const aboutStage = about.querySelector('.about-stage');
+    const aboutPanels = [...about.querySelectorAll('.about-panel')];
+    const aboutGroup = about.querySelector('.about-panels');
+    const clamp01 = value => Math.max(0, Math.min(1, value));
+
+    // The panels rise as rigid images; each next panel begins exactly when
+    // 70% of the preceding panel is inside the viewport's usable area.
+    function updateAbout() {
+      const h = aboutStage.clientHeight;
+      const imageHeight = aboutGroup.getBoundingClientRect().height;
+      const distance = Math.max(1, about.offsetHeight - h);
+      const atEnd = about.getBoundingClientRect().bottom <= window.innerHeight + 1;
+      const progress = atEnd ? 1 : clamp01((header.offsetHeight - about.getBoundingClientRect().top) / distance);
+      const travel = (h + imageHeight) / 2;
+      const delay = travel > 0 ? .7 * imageHeight / travel : 0;
+      const t = progress * (1 + 3 * delay);
+      aboutPanels.forEach((panel, i) => {
+        const amount = motionPreference.matches ? 1 : clamp01(t - i * delay);
+        panel.style.transform = `translate3d(0, ${Math.max(0, travel * (1 - amount))}px, 0)`;
+      });
+    }
+    function aboutEnd() {
+      return Math.max(0, about.getBoundingClientRect().bottom + window.scrollY - window.innerHeight);
+    }
+
+    function updateHero() {
+      heroFrame = 0;
+      updateAbout();
+      const distance = Math.max(1, gallery.offsetTop);
+      const progress = Math.min(1, Math.max(0, window.scrollY / distance));
+      const blur = motionPreference.matches ? 0 : 20 * progress;
+      hero.style.setProperty('--hero-blur', `${blur}px`);
+      hero.style.setProperty('--hero-brightness', String(1 - 0.65 * progress));
+
+      // Match the gallery scroll target, allowing for fractional CSS pixels.
+      const aboutTop = about.getBoundingClientRect().top;
+      const activeLink = aboutTop <= header.offsetHeight + 1 ? aboutLink
+        : window.scrollY >= distance - 1 ? galleryLink : homeLink;
+      [homeLink, galleryLink, aboutLink].forEach(link => link.removeAttribute('aria-current'));
+      activeLink.setAttribute('aria-current', 'location');
+    }
+
+    function scheduleHeroUpdate() {
+      if (!heroFrame) heroFrame = requestAnimationFrame(updateHero);
+    }
+
+    window.addEventListener('scroll', scheduleHeroUpdate, { passive: true });
+    window.addEventListener('resize', scheduleHeroUpdate);
+    window.addEventListener('pageshow', scheduleHeroUpdate);
+    motionPreference.addEventListener('change', scheduleHeroUpdate);
+    updateHero();
+
+    // Resolve each gallery return before the destination is painted.
+    // A non-anchor hash marker requests animation without native anchor scrolling.
+    // This works with local file:// navigation as well as HTTP.
+    const animateAbout = location.hash === '#about-us-animate';
+    const returnHash = animateAbout ? '#about-us' : location.hash;
+    const returnTarget = ['#gallery', '#gallery-two', '#gallery-three', '#about-us'].includes(returnHash)
+      ? document.querySelector(returnHash) : null;
+    function alignGalleryReturn() {
+      if (!returnTarget) return;
+      let top = returnTarget.getBoundingClientRect().top + window.scrollY;
+      if (returnHash === '#about-us') {
+        top = animateAbout && !motionPreference.matches ? top - header.offsetHeight : aboutEnd();
+      } else if (returnHash !== '#gallery') {
+        const link = returnTarget.querySelector('.chapter-link');
+        const bottom = link.getBoundingClientRect().bottom + window.scrollY;
+        const header = document.querySelector('.site-header').offsetHeight;
+        top = Math.max(top - header, bottom - window.innerHeight + 24);
+      }
+      window.scrollTo({ top, behavior: 'instant' });
+      updateHero();
+    }
+    // Drive the exact same scroll-based panel timeline from start to finish.
+    // User input cancels playback and immediately restores manual control.
+    let autoAboutFrame = 0;
+    let autoAboutPending = animateAbout;
+    function cancelAboutEntry() {
+      autoAboutPending = false;
+      cancelAnimationFrame(autoAboutFrame);
+      autoAboutFrame = 0;
+    }
+    if (animateAbout) {
+      for (const type of ['wheel', 'touchstart', 'pointerdown']) {
+        window.addEventListener(type, cancelAboutEntry, { passive: true });
+      }
+      window.addEventListener('keydown', event => {
+        if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ', 'Tab'].includes(event.key)) cancelAboutEntry();
+      });
+      window.addEventListener('pagehide', cancelAboutEntry);
+    }
+    function playAboutEntry() {
+      if (!autoAboutPending) return;
+      alignGalleryReturn();
+      // Consume the marker: reload and history navigation should not replay it.
+      try { history.replaceState(history.state, '', '#about-us'); } catch (_) {}
+      if (motionPreference.matches) { cancelAboutEntry(); return; }
+      let started;
+      const duration = 1900;
+      function tick(now) {
+        if (!autoAboutPending) return;
+        if (motionPreference.matches) {
+          window.scrollTo({ top: aboutEnd(), behavior: 'instant' });
+          updateHero();
+          cancelAboutEntry();
+          return;
+        }
+        if (started === undefined) started = now;
+        const progress = clamp01((now - started) / duration);
+        const eased = progress * progress * (3 - 2 * progress);
+        const start = about.getBoundingClientRect().top + window.scrollY - header.offsetHeight;
+        window.scrollTo({ top: start + (aboutEnd() - start) * eased, behavior: 'instant' });
+        updateHero();
+        if (progress < 1) autoAboutFrame = requestAnimationFrame(tick);
+        else cancelAboutEntry();
+      }
+      autoAboutFrame = requestAnimationFrame(tick);
+    }
+    if (returnTarget) {
+      // Explicit dimensions reserve layout; eager images keep the return seamless.
+      document.querySelectorAll('.chapter-image').forEach(img => { img.loading = 'eager'; });
+      alignGalleryReturn();
+      const prepareReturn = async () => {
+        await Promise.allSettled([...document.querySelectorAll(returnHash === '#about-us' ? '.chapter-image, .about-panel' : '.chapter-image')].map(img => img.decode()));
+        if (animateAbout) {
+          // Start after the panels decode, unless the visitor has taken control.
+          if (autoAboutPending) playAboutEntry();
+        } else alignGalleryReturn();
+      };
+      if (document.readyState === 'complete') prepareReturn();
+      else window.addEventListener('load', prepareReturn, { once: true });
+    }
+
+    // HOME in the current document scrolls instead of jumping to its anchor.
+    homeLink.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.hash && location.hash !== '#home') {
+        try { history.replaceState(history.state, '', '#home'); } catch (_) {}
+      }
+      window.scrollTo({ top: 0, behavior: motionPreference.matches ? 'instant' : 'smooth' });
+    });
+
+    // Both entry points share the exact same scroll target and behavior.
+    function visitGallery(event) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      gallery.scrollIntoView({ behavior: motionPreference.matches ? 'instant' : 'smooth', block: 'start' });
+    }
+    aboutLink.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      window.scrollTo({ top: aboutEnd(), behavior: motionPreference.matches ? 'instant' : 'smooth' });
+    });
+    galleryLink.addEventListener('click', visitGallery);
+    heroLink.addEventListener('click', visitGallery);
+
+    // Match Gallery 1's entrance: start only after the image has loaded.
+    // Opacity is independent of the scroll-driven blur and brightness filter.
+    const heroImage = hero.querySelector('.hero-image');
+    if (!returnTarget) hero.style.opacity = '0';
+    function enterHome() {
+      if (!returnTarget) hero.classList.add('is-entering');
+      hero.style.opacity = '';
+    }
+    if (heroImage.complete && heroImage.naturalWidth) enterHome();
+    else if (heroImage.complete) hero.style.opacity = '';
+    else {
+      heroImage.addEventListener('load', enterHome, { once: true });
+      heroImage.addEventListener('error', () => { hero.style.opacity = ''; }, { once: true });
+    }
+  </script>
+</body>
+</html>

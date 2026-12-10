@@ -1,0 +1,16 @@
+/* Gallery 3: image-specific caption regions; shared scroll engine. */
+.gallery-three .gallery-panel--opening { --extension-image: url("../assets/visions-hero.webp"); }
+.gallery-three .gallery-panel--powhatan-american { --extension-image: url("../assets/powhatan-american.webp"); --copy-region-start: 0; --copy-region-width: 0.75; }
+.gallery-three .gallery-panel--powhatan-japanese { --extension-image: url("../assets/powhatan-japanese.webp"); --copy-region-start: 0.05; --copy-region-width: 0.9; }
+.gallery-three .gallery-panel--perry-two-portraits { --extension-image: url("../assets/perry-two-portraits.webp"); --copy-region-start: 0; --copy-region-width: 1; }
+.gallery-three .gallery-panel--expedition-portraits { --extension-image: url("../assets/expedition-portraits.webp"); --copy-region-start: 0; --copy-region-width: 1; }
+.gallery-three .gallery-panel--shimoda-map { --extension-image: url("../assets/shimoda-map.webp"); --copy-region-start: 0; --copy-region-width: 0.855; }
+.gallery-three .gallery-panel--simoda-bluff { --extension-image: url("../assets/simoda-bluff.webp"); --copy-region-start: 0.216; --copy-region-width: 0.784; }
+.gallery-three .gallery-panel--yokohama-japanese { --extension-image: url("../assets/yokohama-japanese.webp"); --copy-region-start: 0.104; --copy-region-width: 0.755; }
+.gallery-three .gallery-panel--yokohama-american { --extension-image: url("../assets/yokohama-american.webp"); --copy-region-start: 0.055; --copy-region-width: 0.89; }
+.gallery-three .gallery-panel--endo-portraits { --extension-image: url("../assets/endo-portraits.webp"); --copy-region-start: 0.147; --copy-region-width: 0.631; }
+.gallery-three .gallery-panel:not(.gallery-panel--opening) .gallery-reveal-text { width: 90%; max-width: 1080px; }
+@media (max-width: 720px) {
+  .gallery-three .gallery-panel:not(.gallery-panel--opening).needs-extension { --copy-region-start: 0; --copy-region-width: 1; }
+  .gallery-three .gallery-panel:not(.gallery-panel--opening).needs-extension .gallery-panel-art { opacity: calc(1 - var(--copy-opacity)); }
+}

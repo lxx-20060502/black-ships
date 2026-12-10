@@ -1,0 +1,53 @@
+/* Sources: the established fixed artwork entrance, followed by an editorial bibliography. */
+.sources-page { color: #EBE8E1; background: #000; }
+.sources-backdrop {
+  position: fixed; inset: var(--navigation-height) 0 0;
+  z-index: 0; display: grid; place-items: center; overflow: hidden;
+  background: #000; pointer-events: none;
+}
+.sources-art {
+  position: absolute; top: 50%; left: 0;
+  display: block; width: 100%; height: auto;
+  transform: translateY(-50%);
+  filter: blur(var(--sources-blur, 0px)) brightness(var(--sources-brightness, 1));
+}
+.sources-art.is-entering { animation: sources-art-entrance 500ms ease-out both; }
+@keyframes sources-art-entrance { from { opacity: 0; } to { opacity: 1; } }
+.sources-opening { height: 100vh; height: 100svh; }
+.sources-visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.bibliography {
+  background: #000;
+  font-family: Baskerville, "Noto Serif Display", "Times New Roman", Times, serif;
+  font-size: clamp(17px, 1.55vw, 23px); line-height: 1.52;
+  padding: clamp(52px, 6vw, 100px) max(6vw, calc((100% - 1120px) / 2));
+  overflow-wrap: anywhere;
+}
+.bibliography-section + .bibliography-section { margin-top: clamp(52px, 6vw, 96px); }
+.bibliography-section h2 {
+  margin: 0 0 1.05em; padding-bottom: .55em;
+  border-bottom: 1px solid rgba(235, 232, 225, .25);
+  font-weight: 400; font-size: clamp(23px, 2.35vw, 36px); line-height: 1.2;
+  text-wrap: balance;
+}
+.bibliography-list { margin: 0; padding-inline-start: 2.15em; }
+.bibliography-list li { padding-inline-start: .25em; margin-bottom: 1.1em; }
+.bibliography-list li:last-child { margin-bottom: 0; }
+.bibliography-list li::marker { color: #EBE8E1; font-weight: 600; }
+.bibliography-citation { margin: 0; }
+.bibliography-citation strong { font-weight: 600; }
+.bibliography-link {
+  display: block; width: fit-content; max-width: 100%;
+  font-size: .83em; color: #c8c4bb; line-height: 1.4;
+  margin-top: .24em; text-decoration-thickness: .5px; text-underline-offset: 3px;
+}
+.bibliography-link:hover { color: #fff; }
+.bibliography-link:focus-visible { outline: 1px solid #EBE8E1; outline-offset: 4px; }
+.bibliography-note { margin: .3em 0 0; font-size: .88em; color: #c8c4bb; }
+@media (max-width: 600px) {
+  .bibliography { padding-inline: 20px; }
+  .bibliography-list { padding-inline-start: 1.85em; }
+}
+@media (prefers-reduced-motion: reduce) { .sources-art.is-entering { animation: none; } }

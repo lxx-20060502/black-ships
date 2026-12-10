@@ -1,0 +1,11 @@
+/* Gallery 1: closing prose and two-panel door. No timed transitions. */
+.gallery-conclusion { position: absolute; inset: 0; visibility: hidden; pointer-events: none; overflow: hidden; }
+.conclusion-copy { position: absolute; inset: 0; }
+.conclusion-line { position: absolute; top: 50%; left: 50%; width: min(87%, 1320px); margin: 0; color: #EBE8E1; font-family: Baskerville, "Noto Serif Display", "Times New Roman", Times, serif; font-size: var(--conclusion-font, clamp(19px, 2.7vw, 42px)); font-weight: 300; line-height: 1.35; text-align: center; text-wrap: pretty; transform-origin: center; opacity: 0; }
+.conclusion-doors { position: absolute; inset: var(--navigation-height) 0 0; display: flex; align-items: center; justify-content: center; visibility: hidden; overflow: hidden; }
+.conclusion-door { display: block; flex: none; height: var(--door-height, 0px); pointer-events: none; }
+.conclusion-door img { display: block; width: auto; height: 100%; max-width: none; }
+.conclusion-door--right.is-actionable { pointer-events: auto; cursor: pointer; }
+.conclusion-door--right:focus-visible { outline: 2px solid #EBE8E1; outline-offset: -3px; }
+@media(max-width:720px) { .conclusion-line { width: 89%; font-size: var(--conclusion-font, clamp(17px, 4.8vw, 24px)); line-height: 1.4; } }
+@media(max-height:500px) { .conclusion-line { font-size: var(--conclusion-font, clamp(16px, 3.7vh, 26px)); line-height: 1.25; } }
